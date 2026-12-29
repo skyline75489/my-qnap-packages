@@ -189,9 +189,11 @@ do_start(){
         export FERROFIN_FFMPEG_PATH FERROFIN_FFPROBE_PATH
         # The client reads its own settings from these, not from a config
         # file, so the service script is the whole configuration layer.
-        FFMPEG_OVER_IP_SERVER_ADDRESS="$FFMPEG_SERVER"
-        FFMPEG_OVER_IP_SERVER_AUTH_SECRET="$FFMPEG_SECRET"
-        export FFMPEG_OVER_IP_SERVER_ADDRESS FFMPEG_OVER_IP_SERVER_AUTH_SECRET
+        # CLIENT_*, not SERVER_*: the two roles read different names, and the
+        # SERVER_* pair is what the GPU box's daemon reads.
+        FFMPEG_OVER_IP_CLIENT_ADDRESS="$FFMPEG_SERVER"
+        FFMPEG_OVER_IP_CLIENT_AUTH_SECRET="$FFMPEG_SECRET"
+        export FFMPEG_OVER_IP_CLIENT_ADDRESS FFMPEG_OVER_IP_CLIENT_AUTH_SECRET
         log_msg "transcoding via ffmpeg-over-ip at $FFMPEG_SERVER"
     else
         # Degraded, and deliberately so: ferrofin keeps serving direct play

@@ -98,7 +98,7 @@ For the PicoClaw package: `scripts/fetch-picoclaw.sh`,
 For the Tunewright package: `scripts/fetch-tunewright.sh`,
 `scripts/build-qpkg.sh tunewright` and `scripts/test-tunewright.sh` (81 assertions).
 For the Ferrofin package: `scripts/fetch-ferrofin.sh`,
-`scripts/build-qpkg.sh ferrofin` and `scripts/test-ferrofin.sh` (91 assertions).
+`scripts/build-qpkg.sh ferrofin` and `scripts/test-ferrofin.sh` (94 assertions).
 Two packages have a payload that is **compiled, not downloaded**, for different
 reasons. Tunewright publishes no release artifacts at all, so its `fetch` script
 builds the pinned commit. Ferrofin does publish one, but its binary needs

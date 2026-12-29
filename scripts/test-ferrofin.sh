@@ -364,6 +364,21 @@ EOF
     chk "start with both client names present" "$?" "0"
     grep -q "transcoding via ffmpeg-over-ip at 127.0.0.1:1" "$bin/start4.out" \
         && ok "logs the configured transcode server" || no "no log of the transcode server"
+    # The client reads FFMPEG_OVER_IP_CLIENT_*, not SERVER_* (that pair is the
+    # GPU daemon's). Exporting the wrong pair leaves the client with no config
+    # at all, and it fails at transcode time with "no config file found".
+    local pid4; pid4=$(cat "$root/data/ferrofin.pid" 2>/dev/null)
+    if [ -n "$pid4" ] && [ -r "/proc/$pid4/environ" ]; then
+        local env4; env4=$(tr '\0' '\n' < "/proc/$pid4/environ")
+        chk "client gets FFMPEG_OVER_IP_CLIENT_ADDRESS" \
+            "$(echo "$env4" | sed -n 's/^FFMPEG_OVER_IP_CLIENT_ADDRESS=//p')" "127.0.0.1:1"
+        chk "client gets FFMPEG_OVER_IP_CLIENT_AUTH_SECRET" \
+            "$(echo "$env4" | sed -n 's/^FFMPEG_OVER_IP_CLIENT_AUTH_SECRET=//p')" "0123456789abcdef"
+        chk "no FFMPEG_OVER_IP_SERVER_* env leaked" \
+            "$(echo "$env4" | grep -c '^FFMPEG_OVER_IP_SERVER_')" "0"
+    else
+        no "could not read /proc/$pid4/environ"
+    fi
     "$bin/svc.sh" stop >/dev/null 2>&1
 
     # ...and the ffprobe name is required too: without it ferrofin's probe calls
