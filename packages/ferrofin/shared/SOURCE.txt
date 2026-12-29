@@ -1,0 +1,33 @@
+# Upstream source for the Ferrofin package.
+#
+# This package redistributes binaries built from the upstream source below.
+# That source is the "corresponding source" for the binaries inside this
+# package, and the upstream licence text ships alongside them as LICENSE.
+#
+# Ferrofin DOES publish a release tarball, but its binary needs GLIBC 2.34 and
+# the NAS runs glibc 2.21, so the released artifact cannot be used. This
+# package builds the server from source at the pinned tag instead, and ships
+# the upstream licence text.
+#
+# Read by scripts/release.sh when it writes the release notes, so the published
+# release always states the exact upstream version it was built from.
+
+name:       Ferrofin
+version:    1.6.3
+url:        https://github.com/mangoleaf/ferrofin
+commit:     1ba06b35c5c703fe93701c41e90c90e248f0be92
+commit_url: https://github.com/mangoleaf/ferrofin/commit/1ba06b35c5c703fe93701c41e90c90e248f0be92
+tag_url:    https://github.com/mangoleaf/ferrofin/releases/tag/v1.6.3
+licence:    GPL-3.0-only
+payload:    ferrofin (built from source, static musl, x86_64)
+payload_note: upstream names the binary ferrofin-server; this package ships it as "ferrofin"
+rust:       1.100.1, target x86_64-unknown-linux-musl
+web:        jellyfin-web client, lifted from ghcr.io/mangoleaf/ferrofin:v1.6.3 at /usr/share/ferrofin/web
+web_note:   upstream's Dockerfile pins JELLYFIN_WEB_VERSION=12.4; the assets are shipped unmodified
+ffmpeg:     none shipped. Transcoding is delegated to ffmpeg-over-ip, whose client
+            impersonates ffmpeg and ffprobe and forwards every invocation over TCP
+ffmpeg_note: the client picks its role from its argv[0] basename, so the same static
+            binary ships twice — as ffmpeg-over-ip-client and as ffprobe
+ffmpeg_src: https://github.com/steelbrain/ffmpeg-over-ip/releases/tag/v7.0.2
+ffmpeg_lic: MIT, except the fio/ layer and ffmpeg patches, which are GPL-3.0
+            (LICENSE.ffmpeg-over-ip and LICENSE.ffmpeg-over-ip-fio)

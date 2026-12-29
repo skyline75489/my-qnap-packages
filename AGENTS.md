@@ -97,9 +97,13 @@ For the PicoClaw package: `scripts/fetch-picoclaw.sh`,
 `scripts/build-qpkg.sh picoclaw` and `scripts/test-picoclaw.sh` (117 assertions).
 For the Tunewright package: `scripts/fetch-tunewright.sh`,
 `scripts/build-qpkg.sh tunewright` and `scripts/test-tunewright.sh` (81 assertions).
-Tunewright is the one package whose payload is **compiled, not downloaded** —
-upstream publishes no release artifacts, so its `fetch` script builds the pinned
-commit instead.
+For the Ferrofin package: `scripts/fetch-ferrofin.sh`,
+`scripts/build-qpkg.sh ferrofin` and `scripts/test-ferrofin.sh` (91 assertions).
+Two packages have a payload that is **compiled, not downloaded**, for different
+reasons. Tunewright publishes no release artifacts at all, so its `fetch` script
+builds the pinned commit. Ferrofin does publish one, but its binary needs
+GLIBC 2.34 and the NAS has 2.21, so the release cannot be used and the pinned
+tag is built against musl instead.
 
 `test-package.sh` is the real gate, and so are its siblings for the other
 packages. Each plants the payload in a fake root with stubbed QTS helpers
@@ -137,6 +141,7 @@ service and report nonsense failures. Every test script uses `TEST_PORT`.
 | **docs/backrest.md** | The Backrest package: why restic is bundled, ports, paths, authentication |
 | **docs/tunewright.md** | The Tunewright package: building from a pinned commit, static musl, the setup token, paths |
 | **docs/picoclaw.md** | The PicoClaw package: the web console, the config seeds, the dashboard password |
+| **docs/ferrofin.md** | The Ferrofin package: why it is compiled not downloaded, why there is no ffmpeg in it, what an absent transcode server costs |
 | **packages/*/README.md** | What's inside each package and how its service script behaves |
 
 ## Commands
@@ -147,6 +152,7 @@ scripts/fetch-openlist.sh                # payload -> packages/openlist/x86_64/o
 scripts/fetch-backrest.sh                # payloads -> packages/backrest/x86_64/{backrest,restic} (sha256)
 scripts/fetch-picoclaw.sh                # payloads -> packages/picoclaw/x86_64/{picoclaw,picoclaw-launcher} (sha256)
 scripts/fetch-tunewright.sh               # BUILDS the payload -> packages/tunewright/x86_64/{tunewright,static/}
+scripts/fetch-ferrofin.sh                 # BUILDS the payload -> packages/ferrofin/x86_64/{ferrofin,web/,ffmpeg-over-ip-client,ffprobe}
 scripts/make-icons.sh <logo.png> <dir> [name]   # regenerate App Center icons (icons/ is committed)
 scripts/build-qpkg.sh [package]          # qbuild --strict; needs .tools/QDK
 scripts/test-package.sh [pkg.qpkg]       # verify the zot package without a NAS
@@ -154,6 +160,7 @@ scripts/test-openlist.sh [pkg.qpkg]      # verify the OpenList package without a
 scripts/test-backrest.sh [pkg.qpkg]      # verify the Backrest package without a NAS
 scripts/test-picoclaw.sh [pkg.qpkg]      # verify the PicoClaw package without a NAS
 scripts/test-tunewright.sh [pkg.qpkg]     # verify the Tunewright package without a NAS
+scripts/test-ferrofin.sh [pkg.qpkg]      # verify the Ferrofin package without a NAS
 scripts/debug-zot-qpkg.sh                # READ-ONLY, runs ON the NAS as root
 scripts/release.sh <package>             # publish a built .qpkg as a GitHub release
 ```
