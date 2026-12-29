@@ -90,7 +90,7 @@ root.
 ## Ports
 
 8081. It is not used by QTS itself (5000 is the QTS portal, hence not 5000 here)
-and collides with nothing else this NAS runs (5050 zot, 5244 OpenList, 9898
+and collides with none of the other packages here (5050 zot, 5244 OpenList, 9898
 Backrest).
 
 The port lives in two places that must agree: `QPKG_SERVICE_PORT`/`QPKG_WEB_PORT`
@@ -103,7 +103,7 @@ changed in one place.
 
 | What | Where | Why |
 |---|---|---|
-| The music library | `MUSIC_DIR` in `tunewright.conf`, default `/share/Multimedia/Music` | The app's data directory. It is the user's own files, so it is deliberately **not** under `$QPKG_ROOT`. On this NAS it is `/share/Audio/Music` — see `docs/nas-topology.md`. |
+| The music library | `MUSIC_DIR` in `tunewright.conf`, default `/share/Multimedia/Music` | The app's data directory. It is the user's own files, so it is deliberately **not** under `$QPKG_ROOT`. Point it at the share that holds the library. |
 | The account database | `TUNEWRIGHT_STATE_DIR`, default `$QPKG_ROOT/data/state` | `users.json` and `mcp_auth.json`. Keeping them out of the music library matters: the library is a media folder, and a NAS with a file browser would show `users.json` sitting in the user's music. |
 | The SPA | `TUNEWRIGHT_STATIC_DIR` = `$QPKG_ROOT/static` | Ships inside the package, so there is no runtime download and no missing-assets failure mode. |
 | Logs | `$QPKG_ROOT/data/log/tunewright.log` | Rotated by a daily cron job at a 10 MB ceiling. |

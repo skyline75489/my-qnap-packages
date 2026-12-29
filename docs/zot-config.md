@@ -45,8 +45,7 @@ apps would mean enabling `extensions.sync` with `onDemand: true`, which:
 
 Container Station apps should pull from the **primary** registry over the LAN
 instead of through the NAS package. That keeps the NAS package simple and leaves
-the cold copy genuinely cold. The addresses for this deployment are in
-[nas-topology.md](nas-topology.md).
+the cold copy genuinely cold.
 
 Add the `sync` block only if the primary stops being reachable and the NAS must
 serve Container Station on its own — and treat that as a design change, not a tweak.

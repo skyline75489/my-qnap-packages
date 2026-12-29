@@ -11,8 +11,6 @@ packages are evidence that it works.
 - **[docs/qpkg-service-packaging.md](docs/qpkg-service-packaging.md)** — the
   methodology: deciding QPKG vs container, auditing an upstream project, building
   against the NAS's libc, and what a package must ship at runtime.
-- **[docs/nas-topology.md](docs/nas-topology.md)** — deployment state for one
-  particular NAS: addresses, ports, what is installed.
 
 ## Why native packages
 
@@ -83,7 +81,6 @@ Each is a different shape of problem, which is why all of them are here.
 | [docs/qpkg-service-packaging.md](docs/qpkg-service-packaging.md) | the method: audit, dependency classification, building against glibc 2.21 (or statically against musl) |
 | [docs/static-linking.md](docs/static-linking.md) | verifying a payload's linkage, measured rather than assumed |
 | [docs/publishing.md](docs/publishing.md) | publishing a package as a GitHub release: the gates, the digest, the licence obligations |
-| [docs/nas-topology.md](docs/nas-topology.md) | deployment state for one particular NAS |
 | [docs/picoclaw.md](docs/picoclaw.md) | the PicoClaw package: the web console, the config seeds, the dashboard password |
 | [docs/tunewright.md](docs/tunewright.md) | the Tunewright package: building from a pinned commit, static musl, the setup token, paths |
 

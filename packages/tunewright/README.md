@@ -95,10 +95,6 @@ tail -n 50 <install path>/data/log/tunewright.log
 or pin your own in `tunewright.conf` (`SETUP_TOKEN=`). The test harness asserts
 both halves: setup without the token is refused (403) and setup with it succeeds.
 
-On this NAS the library is the **`Audio` share**, so `MUSIC_DIR` was set to
-`/share/Audio/Music` (the QNAP default share `Multimedia` is a different volume).
-See `docs/nas-topology.md`.
-
 ## Build
 
 ```sh

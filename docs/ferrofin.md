@@ -121,8 +121,8 @@ while transcoding nothing.
 
 ## Configuration, ports and state
 
-Port **8096** — ferrofin's own default, and free on this NAS (5000 is the QTS
-portal; 5050, 5244, 9898 and 8081 are taken).
+Port **8096** — ferrofin's own default; 5000 is the QTS portal, and the other
+packages here use 5050, 5244, 9898 and 8081.
 
 `ferrofin.conf` (listed in `QPKG_CONFIG`, so it survives an upgrade):
 

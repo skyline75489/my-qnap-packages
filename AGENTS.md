@@ -57,7 +57,7 @@ Per-package decisions live in each package's README and in `docs/<name>.md`.
    belong next to the service script, protected by `QPKG_CONFIG`.
 6. **Keep the method general and the deployment separate.** `docs/` and this file
    describe *how to package a service*; addresses, ports and what happens to be
-   installed belong in `docs/nas-topology.md`. A fact that only holds for one
+   installed in one deployment do not belong here. A fact that only holds for one
    deployment does not belong in the ground rules.
 7. **Publish only what the harness verified.** `scripts/release.sh` runs the
    harness and refuses to publish on failure. It also refuses a package that does
@@ -133,7 +133,6 @@ service and report nonsense failures. Every test script uses `TEST_PORT`.
 | **docs/qpkg-spec.md** | Working on the format itself: layout, `qpkg.cfg`, hook asymmetry, `qbuild`, build-host gotchas |
 | **docs/static-linking.md** | Verifying a payload's linkage — measured, not assumed |
 | **docs/publishing.md** | Publishing a package as a GitHub release: the gates, the digest, the licence obligations |
-| **docs/nas-topology.md** | Deployment state for one particular NAS: addresses, ports, what is installed |
 | **docs/zot-config.md** | Touching extensions, logging, or rotation |
 | **docs/zot-storage.md** | Storage paths, install volume vs storage volume, uninstall semantics |
 | **docs/zot-binary-notes.md** | Release assets, the `-minimal` build, linkage, payload size |

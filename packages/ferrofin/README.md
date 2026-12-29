@@ -54,7 +54,7 @@ across an upgrade (`.qdkorig`/`.qdksave`) and replaces a pristine one.
 
 | Key | Default | Notes |
 |---|---|---|
-| `PORT` | `8096` | ferrofin's own default; free on this NAS |
+| `PORT` | `8096` | ferrofin's own default; free of the other packages' ports |
 | `HOST` | `0.0.0.0` | bind address |
 | `DATA_DIR` | derived | **must not** be under `$QPKG_ROOT/data` |
 | `FFMPEG_SERVER` | empty | `host:port` of the ffmpeg-over-ip server |

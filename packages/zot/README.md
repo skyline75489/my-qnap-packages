@@ -35,8 +35,7 @@ scripts/build-qpkg.sh    # -> packages/zot/build/Zot_2.1.22_x86_64.qpkg
 ```
 
 Both need network. `github.com` is unreliable from this build host — if the fetch
-stalls, set `HTTPS_PROXY` (the proxy for this deployment is in
-[docs/nas-topology.md](../../docs/nas-topology.md)). `scripts/build-qpkg.sh` compiles
+stalls, set `HTTPS_PROXY` to a proxy that can reach it. `scripts/build-qpkg.sh` compiles
 `qpkg_encrypt` from the QDK tree on first run; without it the package ships with no
 checksum trailer (see `docs/qpkg-spec.md`).
 
